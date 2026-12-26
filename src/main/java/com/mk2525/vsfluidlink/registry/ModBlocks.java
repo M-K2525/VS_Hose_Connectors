@@ -9,6 +9,7 @@ import com.mk2525.vsfluidlink.content.ElectricWireConnector.ElectricWireConnecto
 import com.mk2525.vsfluidlink.content.ElectricMagnetWireConnector.ElectricMagnetWireConnectorBlock;
 import com.mk2525.vsfluidlink.content.ChainConnector.ChainConnectorBlock;
 import com.mk2525.vsfluidlink.content.MagnetChainConnector.MagnetChainConnectorBlock;
+import com.mk2525.vsfluidlink.util.TooltipLines;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -81,7 +82,7 @@ public class ModBlocks {
         return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()) {
             @Override
             public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-                tooltip.add(Component.translatable(tooltipKey));
+                tooltip.addAll(TooltipLines.of(tooltipKey));
                 super.appendHoverText(stack, context, tooltip, flag);
             }
         });
